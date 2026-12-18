@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pre-API 26 fallback: the adaptive icon is not available there. -->
+    <path
+        android:fillColor="#386A20"
+        android:pathData="M54,0a54,54 0 1,0 0,108a54,54 0 1,0 0,-108z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,32h36v10h-13v34h-10v-34h-13z" />
+</vector>

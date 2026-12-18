@@ -1,0 +1,10 @@
+# Copy to local.properties (git-ignored) and point it at your Android SDK.
+sdk.dir=/path/to/Android/Sdk
+
+# Release signing can come from environment variables (CI), ~/.gradle/gradle.properties,
+# or this file (never commit the real local.properties). Set all four or none.
+# Relative RELEASE_STORE_FILE paths are resolved from the repository root.
+#   RELEASE_STORE_FILE=/absolute/path/to/release.jks
+#   RELEASE_STORE_PASSWORD=...
+#   RELEASE_KEY_ALIAS=...
+#   RELEASE_KEY_PASSWORD=...
