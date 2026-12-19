@@ -1,0 +1,5 @@
+<resources>
+    <color name="brand_primary">#4E5BD9</color>
+    <color name="window_background_light">#FBF8FF</color>
+    <color name="window_background_dark">#111318</color>
+</resources>

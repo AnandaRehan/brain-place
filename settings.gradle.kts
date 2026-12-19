@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Android-Compose-Template2"
+rootProject.name = "brain-place"
 include(":app")
