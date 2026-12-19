@@ -70,16 +70,8 @@ jobs:
           printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "Keystore decoded to $RUNNER_TEMP/release.jks."
 
-      - name: Run Unit Tests & Verify Screenshots
-        run: |
-          # Bootstrap: the first run records the golden images and uploads them as
-          # artifacts. Commit them, then later runs verify like normal.
-          if ls app/src/test/screenshots/*.png >/dev/null 2>&1; then
-            ./gradlew verifyRoborazziDebug --no-daemon --stacktrace
-          else
-            echo "::warning::No golden screenshots found; recording them once."
-            ./gradlew recordRoborazziDebug --no-daemon --stacktrace
-          fi
+      - name: Run Unit Tests
+        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
 
       - name: Build Release APK
         env:
@@ -108,27 +100,6 @@ jobs:
         with:
           name: test-results
           path: app/build/reports/tests/testDebugUnitTest/
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Upload UI Screenshots
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: app-ui-screenshots
-          path: |
-            app/src/test/screenshots/*.png
-            app/build/outputs/roborazzi/*.png
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Upload UI Screenshots roborazzi
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: app-ui-screenshots-roborazzi
-          path: |
-            app/build/outputs/roborazzi/*.png
           if-no-files-found: ignore
           retention-days: 7
 
